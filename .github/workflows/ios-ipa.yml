@@ -37,6 +37,8 @@ jobs:
       - name: Build for physical iPhone
         shell: bash
         working-directory: multiplatform/iosApp
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.workers.max=2
         run: |
           xcodegen generate
           xcodebuild -project GymApp.xcodeproj -scheme GymApp \
